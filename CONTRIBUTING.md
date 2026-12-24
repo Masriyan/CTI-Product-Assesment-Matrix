@@ -287,6 +287,35 @@ Each product assessment must follow this comprehensive structure:
 
 ---
 
+## 🆕 2026 Template Additions (Methodology v3.0)
+
+New assessments and updates go into the **current edition folder** (`2026/<tier>/<slug>.md`). Never edit an archived edition (`2025/`) except to fix typos or broken links.
+
+On top of the template above, every 2026 assessment must have:
+
+1. **Header with icon and edition banner**
+   ```markdown
+   # <img src="../../images/icon/<slug>.png" width="40" height="40" alt="<Product> logo" align="absmiddle"> <Product Name>
+
+   > **2026 Edition** · <Tier label> · Score **X.XX/5** · Confidence **High|Medium|Low** · [2025 edition](../../2025/<tier>/<slug>.md)
+   ```
+   Add the icon to `images/icon/<slug>.png` as a 128×128 PNG with transparent padding.
+
+2. **`## 🆕 2026 Snapshot`** directly after the Overview. It contains a status table (corporate status, tier, evidence confidence, weighted score), a `### Key Developments (2025 → 2026)` section where every bullet links a source, and a `### 2026 Verdict` section.
+
+3. **A 10-criterion capability matrix** with the columns `| Category | Weight | 2026 Rating | Δ vs 2025 | Notes |`. It adds **Agentic AI & Automation** and **Vendor Viability & Sovereignty**, and ends with the line `**Weighted Score 2026: X.XX / 5.00** · 2025 baseline … · Evidence confidence: **…**`. Weights are defined in [METHODOLOGY.md](METHODOLOGY.md).
+
+4. **Rating changes need a cited reason** in the Notes cell, written as `· **2026:** <reason>`, or `· **2026 (confirmed):** <reason>` when new evidence supports an unchanged rating.
+
+5. **Label vendor-reported claims** (usage numbers, self-announced placements) as *vendor-reported*. Mark unconfirmed single-source claims as unverified, or leave them out.
+
+6. After changing any rating, **regenerate the comparison matrix** and update the score in the README tier table:
+   ```bash
+   python3 scripts/build_comparison.py 2026
+   ```
+
+---
+
 ## ✅ Quality Guidelines
 
 ### Objectivity Standards
@@ -685,5 +714,5 @@ Thank you for helping make this resource valuable for the cybersecurity communit
 
 ---
 
-**Last Updated**: December 2025
-**Version**: 2.0 (Enhanced Format)
+**Last Updated**: December 2026
+**Version**: 3.0 (2026 Edition: weighted methodology)
